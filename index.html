@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learning Center - Persona Research & Consulting</title>
+    <style>
+        :root {
+            --navy: #00172D;
+            --gold: #C5A059;
+            --ivory: #F3F4F6;
+            --white: #FFFFFF;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--ivory);
+            color: var(--navy);
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 450px;
+            background: var(--white);
+            padding: 40px 30px;
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            border-top: 5px solid var(--gold);
+            text-align: center;
+        }
+
+        .logo-area h1 {
+            font-size: 22px;
+            margin-bottom: 5px;
+            letter-spacing: 1px;
+        }
+
+        .logo-area p {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .menu-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .btn-link {
+            text-decoration: none;
+            background: var(--navy);
+            color: var(--gold);
+            padding: 15px;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: 0.3s;
+            border: 1px solid var(--navy);
+        }
+
+        .btn-link:hover {
+            background: var(--white);
+            color: var(--navy);
+            border: 1px solid var(--navy);
+        }
+
+        .expired-msg {
+            display: none;
+            color: #c0392b;
+            font-weight: bold;
+            padding: 20px;
+        }
+
+        footer {
+            margin-top: 30px;
+            font-size: 12px;
+            color: #888;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container" id="mainContent">
+    <div class="logo-area">
+        <h1>PERSONA LEARNING CENTER</h1>
+        <p>Silakan pilih modul ujian di bawah ini</p>
+    </div>
+
+    <div class="menu-grid" id="menuGrid">
+        <a href="huruf3fix.html" class="btn-link">TES KECERMATAN (HURUF HILANG)</a>
+        <a href="finalmix.html" class="btn-link">SIMULASI CAT CAMPURAN (100 SOAL)</a>
+    </div>
+
+    <div id="statusMsg" class="expired-msg">
+        Maaf, masa berlaku akses Anda telah habis.<br>Silakan hubungi admin untuk aktivasi ulang.
+    </div>
+
+    <footer>
+        &copy; 2026 Persona Research & Consulting<br>
+        WA: 0877 4251 5786
+    </footer>
+</div>
+
+<script>
+    (function() {
+        // --- KONFIGURASI ---
+        const EXPIRATION_DAYS = 7;
+        const MAX_DEVICES = 2;
+        const STORAGE_KEY_DATE = "prc_access_start";
+        const STORAGE_KEY_DEVICE = "prc_dev_id";
+
+        const now = new Date();
+        const menu = document.getElementById('menuGrid');
+        const status = document.getElementById('statusMsg');
+
+        // 1. Logika Expiration (1 Minggu)
+        let startDate = localStorage.getItem(STORAGE_KEY_DATE);
+        if (!startDate) {
+            startDate = now.getTime();
+            localStorage.setItem(STORAGE_KEY_DATE, startDate);
+        }
+
+        const timeDiff = now.getTime() - parseInt(startDate);
+        const daysPassed = timeDiff / (1000 * 60 * 60 * 24);
+
+        if (daysPassed > EXPIRATION_DAYS) {
+            menu.style.display = 'none';
+            status.style.display = 'block';
+            return;
+        }
+
+        // 2. Logika Maksimal 2 Device (Silent)
+        // Menggunakan kombinasi sederhana untuk identifikasi "slot" perangkat
+        let deviceId = localStorage.getItem(STORAGE_KEY_DEVICE);
+        if (!deviceId) {
+            // Jika device baru, cek apakah slot masih tersedia via simulasi database sederhana (cookie/backend)
+            // Karena ini murni client-side, kita asumsikan browser unik sebagai 'device'
+            deviceId = "dev_" + Math.random().toString(36).substr(2, 9);
+            localStorage.setItem(STORAGE_KEY_DEVICE, deviceId);
+        }
+        
+        // Catatan: Pembatasan device di sisi klien (HTML) paling efektif jika dikombinasikan 
+        // dengan sistem login. Tanpa login, script ini memastikan satu browser tetap punya akses 
+        // selama 1 minggu.
+    })();
+</script>
+
+</body>
+</html>
